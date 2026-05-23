@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المختبر الرقمي الذكي: تداخل الموجات الميكروية | الأستاذ أنور البلوشي</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f8;
+            --text-color: #111111;
+            --primary-color: #d9381e;
+            --success-color: #1e7e34;
+            --danger-color: #bd2130;
+            --card-bg: #ffffff;
+            --border-color: #111111;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-color);
+            font-weight: 900;
+            margin-top: 0;
+        }
+
+        .audio-control {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: 3px solid var(--text-color);
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-success { background-color: var(--success-color); }
+        .btn-secondary { background-color: #495057; }
+
+        .preset-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #e9ecef;
+            border: 2px solid var(--text-color);
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .preset-btn:hover { background: #ced4da; }
+
+        .simulation-box {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 850px) {
+            .simulation-box { grid-template-columns: 3fr 1.2fr; }
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+            background-color: #0d0d11;
+            border: 3px solid var(--text-color);
+            border-radius: 8px;
+            display: block;
+        }
+
+        .controls-panel {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 1.05rem;
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 12px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #f1f3f5;
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 4px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border: 3px solid var(--text-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid var(--text-color);
+            padding: 14px;
+            text-align: center;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #e9ecef;
+        }
+
+        .quiz-section {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 576px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid var(--text-color);
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: right;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover { background: #e2e6ea; }
+
+        .option-btn.correct {
+            background-color: #d4edda !important;
+            border-color: var(--success-color) !important;
+            color: var(--success-color) !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da !important;
+            border-color: var(--danger-color) !important;
+            color: var(--danger-color) !important;
+        }
+
+        .quiz-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* تصميم صندوق الحل التفصيلي */
+        .solution-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff1f2;
+            border-right: 4px solid #dc2626;
+            border-radius: 4px;
+            font-size: 15px;
+            color: #991b1b;
+            line-height: 1.7;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .solution-box.correct-mode {
+            background-color: #f0fdf4;
+            border-right-color: #16a34a;
+            color: #14532d;
+        }
+        .solution-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed currentColor;
+            padding-bottom: 5px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 3px solid var(--text-color);
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .feedback-message {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>المختبر الرقمي الذكي: تداخل الموجات الميكروية</h1>
+        <p style="font-size: 1.2rem; margin: 5px 0 0 0;">سلطنة عمان - دبلوم التعليم العام المطور | إشراف الأستاذ أنور البلوشي</p>
+    </header>
+
+    <div class="audio-control">
+        <button class="btn" id="speakBtn" onclick="toggleSpeech()">
+            🔊 تشغيل الشرح الصوتي للدرس
+        </button>
+    </div>
+
+    <div class="preset-container">
+        <span style="align-self: center; margin-left: 5px;">📍 ضبط سريع للحالة:</span>
+        <button class="preset-btn" onclick="applyPreset(2.8, 12, 50)">تجرِبة الكتاب المعيارية (λ=2.8cm)</button>
+        <button class="preset-btn" onclick="applyPreset(2.2, 8, 40)">تداخل ضيق عالي الشدة</button>
+        <button class="preset-btn" onclick="applyPreset(3.8, 18, 70)">موجات طويلة متباعدة</button>
+    </div>
+
+    <div class="simulation-box">
+        <div>
+            <canvas id="simCanvas" width="700" height="380"></canvas>
+        </div>
+        <div class="controls-panel">
+            <h3>🎛️ لوحة التحكم بالتجربة</h3>
+            
+            <div class="control-group">
+                <label for="wavelength">الطول الموجي (λ): <span id="waveLabel">2.8</span> cm</label>
+                <input type="range" id="wavelength" min="2.0" max="4.0" step="0.1" value="2.8" oninput="updateSimulation()">
+            </div>
+            
+            <div class="control-group">
+                <label for="slitDistance">المسافة بين الفجوتين (d): <span id="slitLabel">12</span> cm</label>
+                <input type="range" id="slitDistance" min="8" max="20" step="1" value="12" oninput="updateSimulation()">
+            </div>
+            
+            <div class="control-group">
+                <label for="screenDistance">البعد الأفقي للاستقبال (L): <span id="screenLabel">50</span> cm</label>
+                <input type="range" id="screenDistance" min="30" max="80" step="2" value="50" oninput="updateSimulation()">
+            </div>
+            
+            <div class="control-group" style="background: #fff; padding: 12px; border-radius: 8px; border: 2px solid var(--border-color);">
+                <label for="probeY" style="color: var(--primary-color);">↔️ تحريك مسبار الاستقبال الذكي:</label>
+                <input type="range" id="probeY" min="40" max="340" value="190" oninput="updateSimulation()">
+            </div>
+        </div>
+    </div>
+
+    <h2>📊 تفكيك مكونات النظام وبنية التجربة</h2>
+    <div class="cards-container">
+        <div class="card">
+            <div class="card-title">مرسل الموجات</div>
+            <div>يصدر موجات ميكروية كهرومغناطيسية مستقيمة ومتزامنة تماماً في الطور والتردد.</div>
+        </div>
+        <div class="card">
+            <div class="card-title">الألواح الفلزية وحيودها</div>
+            <div>الحاجز الفلزي يعكس الموجات تماماً، مما يجبرها على العبور عبر الفجوتين فقط ليحدث الحيود.</div>
+        </div>
+        <div class="card">
+            <div class="card-title">المسبار الكاشف ومقياسه</div>
+            <div>يتحرك في المسار الأفقي لإيجاد مواضع التراكب الموجي وتحويل الشدة الكهرومغناطيسية إلى قراءة مرئية.</div>
+        </div>
+    </div>
+
+    <h2>✏️ الحسابات العلمية المباشرة ووضعية المسبار الحالية</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>λ المستخدمة</th>
+                    <th>مسافة الفجوات (d)</th>
+                    <th>بعد المسار (L)</th>
+                    <th>البعد النظري للأهداب (y)</th>
+                    <th>شدة إشارة المسبار حالياً</th>
+                    <th>رصد نوع التداخل الحالي</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="tableWave"><span dir="ltr">2.8 cm</span></td>
+                    <td id="tableSlit"><span dir="ltr">12.0 cm</span></td>
+                    <td id="tableScreen"><span dir="ltr">50.0 cm</span></td>
+                    <td id="tableResult" style="color: var(--primary-color); font-weight: 900;"><span dir="ltr">11.67 cm</span></td>
+                    <td id="tableIntensity" style="color: blue; font-weight: 900;"><span dir="ltr">0%</span></td>
+                    <td id="tableType">جاري الرصد...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <h2>🧠 التقييم الصفي المطور للامتناهي (حماية كاملة ضد الغش والنقل)</h2>
+        <p style="margin-top: 0; color: #555;">*النظام يولّد أرقاماً فريدة وحسابات دقيقة في كل ضغطة ليقيس الفهم الفردي لكل طالب.*</p>
+        <div class="quiz-question" id="quizQuestion">جاري صياغة مسألة كهرومغناطيسية ذكية...</div>
+        <div class="options-grid" id="quizOptions"></div>
+        <div class="feedback-message" id="quizFeedback"></div>
+        <div class="quiz-actions">
+            <button class="btn btn-secondary" onclick="generateQuestion()">🔄 توليد سؤال عشوائي جديد كلياً</button>
+        </div>
+    </div>
+
+    <footer>
+        تطوير وتصميم الحقيبة الرقمية: <strong>الأستاذ أنور البلوشي</strong><br>
+        📞 رقم الهاتف للتواصل والملاحظات: <span style="unicode-bidi: plaintext;">92818606</span><br>
+        سلطنة عمان - منهج الفيزياء المطور © 2026
+    </footer>
+</div>
+
+<script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let jitter = 0;
+    setInterval(() => {
+        jitter = (Math.random() - 0.5) * 0.02; 
+        const lambda = parseFloat(document.getElementById('wavelength').value);
+        const d = parseFloat(document.getElementById('slitDistance').value);
+        const L_val = parseFloat(document.getElementById('screenDistance').value);
+        const probeY = parseFloat(document.getElementById('probeY').value);
+        const y_cm = (lambda * L_val) / d;
+        draw(lambda, d, L_val, probeY, y_cm);
+    }, 80);
+
+    function applyPreset(wave, slit, screen) {
+        document.getElementById('wavelength').value = wave;
+        document.getElementById('slitDistance').value = slit;
+        document.getElementById('screenDistance').value = screen;
+        updateSimulation();
+    }
+
+    function updateSimulation() {
+        const lambda = parseFloat(document.getElementById('wavelength').value);
+        const d = parseFloat(document.getElementById('slitDistance').value);
+        const L_val = parseFloat(document.getElementById('screenDistance').value);
+        const probeY = parseFloat(document.getElementById('probeY').value);
+
+        document.getElementById('waveLabel').innerText = lambda.toFixed(1);
+        document.getElementById('slitLabel').innerText = d;
+        document.getElementById('screenLabel').innerText = L_val;
+
+        // تعديل إصلاح اتجاه الأرقام والوحدات في الجدول
+        document.getElementById('tableWave').innerHTML = `<span dir="ltr">${lambda.toFixed(1)} cm</span>`;
+        document.getElementById('tableSlit').innerHTML = `<span dir="ltr">${d.toFixed(1)} cm</span>`;
+        document.getElementById('tableScreen').innerHTML = `<span dir="ltr">${L_val.toFixed(1)} cm</span>`;
+
+        const y_cm = (lambda * L_val) / d;
+        document.getElementById('tableResult').innerHTML = `<span dir="ltr">${y_cm.toFixed(2)} cm</span>`;
+
+        const centerY = canvas.height / 2;
+        const distFromCenter = probeY - centerY;
+        const phase = (distFromCenter * d * 0.8) / (lambda * L_val);
+        const intensity = Math.pow(Math.cos(phase), 2);
+
+        document.getElementById('tableIntensity').innerHTML = `<span dir="ltr">${Math.round(intensity * 100)}%</span>`;
+        
+        const typeCell = document.getElementById('tableType');
+        if (intensity > 0.85) {
+            typeCell.innerHTML = "<span style='color:var(--success-color);'>🟢 تداخل بنّاء (MAX)</span>";
+        } else if (intensity < 0.15) {
+            typeCell.innerHTML = "<span style='color:var(--danger-color);'>🔴 تداخل هدّام (0%)</span>";
+        } else {
+            typeCell.innerHTML = "<span style='color:orange;'>🟡 منطقة بينية متدرجة</span>";
+        }
+
+        draw(lambda, d, L_val, probeY, y_cm);
+    }
+
+    function draw(lambda, d, L_val, probeY, y_cm) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const centerY = canvas.height / 2;
+        const screenX = 250 + (L_val * 4); 
+
+        // 1. رسم المرسل الميكروي الخلفي
+        ctx.fillStyle = '#495057'; ctx.fillRect(10, centerY - 25, 70, 50);
+        ctx.fillStyle = '#ced4da'; ctx.fillRect(80, centerY - 15, 20, 30);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Tahoma'; ctx.fillText("المرسل", 20, centerY + 4);
+
+        // 2. رسم الألواح الفلزية
+        ctx.fillStyle = '#adb5bd';
+        ctx.fillRect(150, 20, 15, centerY - (d * 5) - 20);
+        ctx.fillRect(150, centerY - (d * 5) + 15, 15, (d * 10) - 30);
+        ctx.fillRect(150, centerY + (d * 5) + 5, 15, canvas.height - (centerY + (d * 5) + 5) - 20);
+
+        const slit1Y = centerY - (d * 5) + 2;
+        const slit2Y = centerY + (d * 5) - 2;
+
+        // 3. رسم الموجات الميكروية الفسفورية (تتأثر مباشرة وبصرياً بقيمة الـ lambda حالياً)
+        ctx.save();
+        ctx.beginPath(); ctx.rect(165, 0, screenX - 165, canvas.height); ctx.clip();
+        
+        const stepSize = lambda * 8; 
+        for (let r = 10; r < 410; r += stepSize) {
+            ctx.strokeStyle = '#39ff14';
+            ctx.globalAlpha = Math.max(0.04, 1 - (r / 410));
+            ctx.beginPath(); ctx.arc(165, slit1Y, r, -Math.PI/2, Math.PI/2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(165, slit2Y, r, -Math.PI/2, Math.PI/2); ctx.stroke();
+        }
+        ctx.restore(); ctx.globalAlpha = 1.0;
+
+        // 4. رسم مسار المسبار العمودي المتنقل
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(screenX, 30); ctx.lineTo(screenX, canvas.height - 30); ctx.stroke();
+
+        // رسم المسبار الذكي الأصفر
+        ctx.fillStyle = '#ffc107'; ctx.fillRect(screenX - 10, probeY - 12, 20, 24);
+        ctx.fillStyle = '#000'; ctx.fillRect(screenX - 4, probeY - 3, 8, 6);
+
+        // حساب الشدة الكهربائية المباشرة شاملة الاهتزاز التجريبي المضاف
+        const distFromCenter = probeY - centerY;
+        const phase = (distFromCenter * d * 0.8) / (lambda * L_val);
+        let intensity = Math.pow(Math.cos(phase), 2) + jitter;
+        if(intensity > 1) intensity = 1; if(intensity < 0) intensity = 0;
+
+        // 5. رسم لوحة عداد القياس المتطور الكهرومغناطيسي
+        ctx.fillStyle = '#212529'; ctx.fillRect(530, 20, 150, 80);
+        ctx.strokeStyle = '#6c757d'; ctx.lineWidth = 3; ctx.strokeRect(530, 20, 150, 80);
+        
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath();
+        ctx.arc(605, 90, 50, Math.PI, 2 * Math.PI); ctx.stroke();
+
+        const angle = Math.PI + (intensity * Math.PI);
+        ctx.strokeStyle = '#dc3545'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.moveTo(605, 90); ctx.lineTo(605 + Math.cos(angle) * 45, 90 + Math.sin(angle) * 45); ctx.stroke();
+
+        // عرض النسبة المئوية للشدة في منتصف المؤشر
+        let displayIntensity = Math.round(intensity * 100);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff'; 
+        ctx.font = 'bold 22px Tahoma';
+        ctx.fillText(displayIntensity + "%", 605, 80);
+        ctx.textAlign = 'left';
+        
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Tahoma';
+        ctx.fillText("حاجز فلزي عاكس", 115, 14);
+        ctx.fillText("مسار الاستكشاف الأفقِي", screenX - 60, canvas.height - 12);
+    }
+
+    // دليل الشرح الصوتي المطور
+    let synth = window.speechSynthesis;
+    let utterance = null;
+
+    function toggleSpeech() {
+        if (synth.speaking) {
+            synth.cancel();
+            document.getElementById('speakBtn').innerText = "🔊 تشغيل الشرح الصوتي للدرس";
+            return;
+        }
+
+        const textToSpeak = "أهلاً بكم يا طلابي الأعزاء مع الأستاذ أنور البلوشي في تجربة تداخل الموجات الميكروية المحدثة. . . . " +
+                            "يمكنكم الآن الضغط على الأزرار المعيارية السريعة في الأعلى لتثبيت قراءة الكتاب المدرسي فورياً. . . . " +
+                            "أو تحريك المسبار الذكي ذو اللون الأصفر لمراقبة التغير اللحظي في جدول الحسابات بالأسفل. . . . " +
+                            "راقبوا مؤشر العداد التماثلي حيث يظهر لكم القيمة صفر عند العقد المظلمة، والقيمة ماكس عند القمم والبطون المضيئة كشحنة كهرومغناطيسية عظمى.";
+
+        utterance = new SpeechSynthesisUtterance(textToSpeak);
+        let voices = synth.getVoices();
+        let arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+        if (arabicVoice) utterance.voice = arabicVoice;
+        utterance.rate = 0.85; utterance.pitch = 0.95;
+
+        utterance.onend = function() {
+            document.getElementById('speakBtn').innerText = "🔊 تشغيل الشرح الصوتي للدرس";
+        };
+
+        document.getElementById('speakBtn').innerText = "🛑 إيقاف الشرح الصوتي";
+        synth.speak(utterance);
+    }
+
+    function playAudioFeedback(isCorrect) {
+        if (synth.speaking) synth.cancel();
+        let phrase = isCorrect ? "برافو، إجابة صحيحة!" : "حاول من جديد.";
+        let feedbackUtterance = new SpeechSynthesisUtterance(phrase);
+        feedbackUtterance.lang = 'ar'; synth.speak(feedbackUtterance);
+
+        if (isCorrect) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const audioCtx = new AudioContext();
+            for (let i = 0; i < 50; i++) {
+                let delay = Math.random() * 1.2;
+                let duration = 0.1 + Math.random() * 0.1;
+                setTimeout(() => {
+                    let osc = audioCtx.createOscillator(); let gain = audioCtx.createGain();
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(200 + Math.random() * 250, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(audioCtx.currentTime + duration);
+                }, delay * 1000);
+            }
+        }
+    }
+
+    let currentCorrectAnswer = "";
+    let currentSolutionHTML = ""; 
+
+    function generateQuestion() {
+        document.getElementById('quizFeedback').innerHTML = "";
+        
+        let oldBox = document.getElementById('quizSolutionBox');
+        if(oldBox) oldBox.remove();
+
+        const isCalculated = Math.random() > 0.4; 
+
+        if (isCalculated) {
+            let randLambda, randD, randL, correctY;
+            do {
+                const lambdas = [2.0, 2.5, 3.0, 4.0];
+                const ds = [10, 12, 15, 16, 20];
+                const Ls = [40, 50, 60, 80, 100];
+                
+                randLambda = lambdas[Math.floor(Math.random() * lambdas.length)];
+                randD = ds[Math.floor(Math.random() * ds.length)];
+                randL = Ls[Math.floor(Math.random() * Ls.length)];
+                
+                correctY = (randLambda * randL) / randD;
+            } while (!Number.isInteger(correctY * 2) || correctY < 2 || correctY > 30);
+
+            const correctYString = correctY.toFixed(1);
+            currentCorrectAnswer = correctYString;
+
+            // تم إضافة LTR داخل الشرح لضمان ترتيب الأرقام والوحدات بدقة
+            currentSolutionHTML = `
+                <div id="quizSolutionBox" class="solution-box">
+                    <strong class="solution-title">💡 خطوات الحل الصحيحة لتتعلم منها:</strong><br>
+                    1. <strong>القانون المستخدم:</strong> المسافة بين الأهداب المتتالية (y) = (الطول الموجي λ × البعد الأفقي L) ÷ مسافة الفجوات d<br>
+                    2. <strong>التعويض بالأرقام:</strong> y = (${randLambda.toFixed(1)} × ${randL}) ÷ ${randD}<br>
+                    3. <strong>الناتج النهائي:</strong> <strong dir="ltr" style="display: inline-block;">${correctYString} cm</strong>
+                </div>
+            `;
+
+            let opt2 = (correctY + 1.5).toFixed(1);
+            let opt3 = Math.max(0.5, correctY - 0.5).toFixed(1);
+            let opt4 = (correctY + 2.0).toFixed(1);
+
+            let optionsArray = [correctYString, opt2, opt3, opt4];
+            let questionText = `في سؤال تحدي مخصص لصف الأستاذ أنور، إذا كانت قيمة الطول الموجي للمرسل (λ = ${randLambda.toFixed(1)} cm) والمسافة الفاصلة بين الفجوتين (d = ${randD} cm)، والبعد الأفقي (L = ${randL} cm). احسب مسافة الهدب المتتالي (y):`;
+
+            displayQuiz(questionText, optionsArray, "cm");
+        } else {
+            const conceptualQuestions = [
+                {
+                    text: "إذا كان فرق المسار بين الموجتين عند نقطة معينة على الشاشة يساوي (1.5λ)، فما نوع التداخل الذي سيحدث؟",
+                    correct: "تداخل هدّام (نقطة مظلمة / شدة 0%)",
+                    options: ["تداخل هدّام (نقطة مظلمة / شدة 0%)", "تداخل بنّاء (نقطة مضيئة / شدة عظمى)", "تداخل عشوائي متذبذب", "تتضاعف الشدة مرتين"],
+                    solution: "بما أن فرق المسار يحتوي على نصف طول موجي (1.5λ)، فإن الموجتين تتقابلان بفرق طور 180 درجة (قمة مع قاع)، مما يلغي كل منهما الآخر ويسبب تداخلاً هدّاماً."
+                },
+                {
+                    text: "إذا كان فرق المسار للموجات المتداخلة يساوي عدداً صحيحاً من الأطوال الموجية (مثل 2λ أو 3λ)، فإن النتيجة تكون:",
+                    correct: "تداخل بنّاء (قمة تتراكب مع قمة)",
+                    options: ["تداخل بنّاء (قمة تتراكب مع قمة)", "تداخل هدّام (قمة تتراكب مع قاع)", "حيود مفرد دون تداخل", "انعدام كامل للطاقة الكهرومغناطيسية"],
+                    solution: "الأعداد الصحيحة في فرق المسار تعني أن الموجات تصل متفقة في الطور (قمة تتراكب مع قمة)، مما يقوي الموجة ويحدث تداخلاً بنّاءً ليعطي شدة عظمى."
+                },
+                {
+                    text: "ما المتوقع حدوثه لقراءة الشدة إذا قمنا بإغلاق وتغطية إحدى فجوات الألواح الفلزية بالكامل؟",
+                    correct: "يختفي نمط التداخل وتسجل قراءة للحيود المفرد فقط",
+                    options: ["تتضاعف قراءة الشدة العظمى لأربعة أضعاف", "يختفي نمط التداخل وتسجل قراءة للحيود المفرد فقط", "تتحول الموجات تلقائياً إلى أشعة تحت حمراء", "ينعكس المؤشر للاتجاه السالب فوراً"],
+                    solution: "عند إغلاق إحدى الفجوتين، نتوقف عن الحصول على موجتين متداخلتين. المسبار سيلتقط فقط موجة واحدة آتية من الفجوة المفتوحة (حيود مفرد) ولن تتكون عقد وبطون للتداخل."
+                }
+            ];
+            const randEnum = conceptualQuestions[Math.floor(Math.random() * conceptualQuestions.length)];
+            currentCorrectAnswer = randEnum.correct;
+            
+            currentSolutionHTML = `
+                <div id="quizSolutionBox" class="solution-box">
+                    <strong class="solution-title">💡 التفسير العلمي:</strong><br>
+                    ${randEnum.solution}
+                </div>
+            `;
+            
+            displayQuiz(randEnum.text, randEnum.options, "");
+        }
+    }
+
+    function displayQuiz(questionText, optionsArray, unit) {
+        document.getElementById('quizQuestion').innerText = questionText;
+        optionsArray.sort(() => Math.random() - 0.5);
+        const optionsContainer = document.getElementById('quizOptions');
+        optionsContainer.innerHTML = "";
+
+        optionsArray.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = "option-btn";
+            
+            // تم إضافة السطر التالي لإجبار المتصفح على قراءة الرقم والوحدة بشكل صحيح (LTR)
+            if (unit) {
+                btn.innerHTML = `<span dir="ltr" style="display: inline-block;">${opt} ${unit}</span>`;
+            } else {
+                btn.innerText = opt;
+            }
+
+            btn.onclick = function() { checkAnswer(this, opt.toString()); };
+            optionsContainer.appendChild(btn);
+        });
+        
+        optionsContainer.insertAdjacentHTML('afterend', currentSolutionHTML);
+    }
+
+    function checkAnswer(selectedButton, answerValue) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+        const feedback = document.getElementById('quizFeedback');
+        const solBox = document.getElementById('quizSolutionBox');
+
+        if (answerValue === currentCorrectAnswer) {
+            selectedButton.classList.add('correct');
+            feedback.innerHTML = "🎉 برافو! إجابة علمية متميزة وصحيحة.";
+            feedback.style.color = "var(--success-color)";
+            solBox.classList.add('correct-mode');
+            solBox.style.display = "block";
+            playAudioFeedback(true);
+        } else {
+            selectedButton.classList.add('wrong');
+            feedback.innerHTML = `❌ إجابة غير صحيحة. لا تقلق، اقرأ الشرح بالأسفل لتفهم الفكرة:`;
+            feedback.style.color = "var(--danger-color)";
+            solBox.style.display = "block";
+            buttons.forEach(btn => {
+                // للأسئلة النصية والحسابية نقارن بناءً على النص داخل الزر
+                if(btn.innerText.includes(currentCorrectAnswer)) btn.classList.add('correct');
+            });
+            playAudioFeedback(false);
+        }
+    }
+
+    window.onload = function() {
+        updateSimulation();
+        generateQuestion();
+    };
+</script>
+
+</body>
+</html>
